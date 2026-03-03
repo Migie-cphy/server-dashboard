@@ -1,0 +1,155 @@
+/* HPC Job Dashboard – custom styles */
+
+:root {
+  --status-running: #2ecc40;
+  --status-pending: #ffdc00;
+  --status-held: #ff851b;
+  --status-error: #ff4136;
+  --status-completed: #aaaaaa;
+  --status-unknown: #999999;
+}
+
+body {
+  padding: 1rem 1.5rem;
+}
+
+/* Header */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.header-row h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+.auto-refresh-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.auto-refresh-toggle input {
+  margin: 0;
+}
+.btn-sm {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+}
+.muted { color: var(--pico-muted-color); }
+
+/* Server status bar */
+.server-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+.server-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+}
+.server-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.server-badge.online .dot { background: var(--status-running); }
+.server-badge.offline .dot { background: var(--status-error); }
+
+/* Filter row */
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.filter-row select,
+.filter-row input {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  height: auto;
+}
+.filter-row select { max-width: 180px; }
+.filter-row input[type="search"] { flex: 1; min-width: 150px; }
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+}
+#job-table {
+  font-size: 0.85rem;
+  width: 100%;
+}
+#job-table th {
+  white-space: nowrap;
+  user-select: none;
+}
+th.sortable { cursor: pointer; }
+th.sortable:hover { text-decoration: underline; }
+th.sort-asc::after { content: " \25B2"; font-size: 0.7rem; }
+th.sort-desc::after { content: " \25BC"; font-size: 0.7rem; }
+
+#job-table td {
+  white-space: nowrap;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.center { text-align: center; }
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.status-running   { background: var(--status-running); color: #fff; }
+.status-pending   { background: var(--status-pending); color: #333; }
+.status-held      { background: var(--status-held);    color: #fff; }
+.status-error     { background: var(--status-error);   color: #fff; }
+.status-completed { background: var(--status-completed); color: #fff; }
+.status-unknown   { background: var(--status-unknown); color: #fff; }
+
+/* Copyable working dir */
+.copy-dir {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--pico-muted-color);
+}
+.copy-dir:hover {
+  text-decoration-style: solid;
+}
+
+/* Summary footer */
+.summary {
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+  color: var(--pico-muted-color);
+}

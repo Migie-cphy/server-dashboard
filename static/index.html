@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HPC Job Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container-fluid">
+    <!-- Header -->
+    <header>
+      <div class="header-row">
+        <h1>HPC Job Dashboard</h1>
+        <div class="header-right">
+          <span id="last-update" class="muted">--</span>
+          <label class="auto-refresh-toggle">
+            <input type="checkbox" id="auto-refresh" checked role="switch">
+            Auto-refresh
+          </label>
+          <button id="btn-refresh" class="outline secondary btn-sm">Refresh Now</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Server status bar -->
+    <div id="server-bar" class="server-bar">
+      <span class="muted">Connecting...</span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <select id="filter-server" aria-label="Filter by server">
+        <option value="">All Servers</option>
+      </select>
+      <select id="filter-status" aria-label="Filter by status">
+        <option value="">All Statuses</option>
+        <option value="running">Running</option>
+        <option value="pending">Pending</option>
+        <option value="held">Held</option>
+        <option value="error">Error</option>
+        <option value="completed">Completed</option>
+      </select>
+      <input type="search" id="search" placeholder="Search jobs..." aria-label="Search">
+    </div>
+
+    <!-- Job table -->
+    <div class="table-wrap">
+      <table role="grid" id="job-table">
+        <thead>
+          <tr>
+            <th data-sort="server" class="sortable">Server</th>
+            <th data-sort="job_id" class="sortable">Job ID</th>
+            <th data-sort="name" class="sortable">Name</th>
+            <th data-sort="status" class="sortable">Status</th>
+            <th data-sort="queue" class="sortable">Queue</th>
+            <th data-sort="node_list" class="sortable">Nodes</th>
+            <th data-sort="cores" class="sortable">Cores</th>
+            <th data-sort="wall_time" class="sortable">Wall Time</th>
+            <th>Working Dir</th>
+          </tr>
+        </thead>
+        <tbody id="job-tbody">
+          <tr><td colspan="9" class="muted center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Summary -->
+    <footer id="summary" class="summary">--</footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

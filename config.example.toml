@@ -1,0 +1,25 @@
+[dashboard]
+port = 8050
+poll_interval = 30   # seconds between polling cycles
+ssh_timeout = 15     # seconds before SSH connection times out
+
+# Add one [[servers]] block per HPC cluster.
+# Repeat as many times as needed.
+
+[[servers]]
+name = "Cluster-A"
+host = "login.cluster-a.edu"
+# user = "jsmith"       # optional – defaults to ~/.ssh/config or current user
+scheduler = "slurm"   # slurm | pbs | lsf
+
+# [[servers]]
+# name = "Cluster-B"
+# host = "login.cluster-b.edu"
+# user = "jsmith"
+# scheduler = "pbs"
+
+# [[servers]]
+# name = "Cluster-C"
+# host = "login.cluster-c.edu"
+# user = "jsmith"
+# scheduler = "lsf"
